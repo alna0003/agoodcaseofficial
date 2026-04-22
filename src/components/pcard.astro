@@ -1,13 +1,8 @@
----
-const { product } = Astro.props;
-
----
-
 <article class="pcard">
-    <img class="pcard-image" src={`https://kea-alt-del.dk/t7/images/webp/640/${product.id}.webp`} alt={product.productdisplayname} />
+    <img class="pcard-image" src={`https://kea-alt-del.dk/t7/images/webp/640/${Astro.props.product.id}.webp`} alt={Astro.props.product.productdisplayname} />
     <div class="pcard-content">
-        <h3>{product.productdisplayname}</h3>
-        <p class="price">kr.{product.price},-</p>
+        <h3>{Astro.props.product.productdisplayname}</h3>
+        <p class="price">kr.{Astro.props.product.price},-</p>
     </div>
 </article>
 
