@@ -1,11 +1,226 @@
 ---
-import Welcome from '../components/Welcome.astro';
+
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Button from '../components/button.astro';
+import Card from '../components/card.astro';
+import MissionCard from '../components/MissionCard.astro';
+import Product from '../components/Product.astro';
 ---
-
 <Layout>
-	<Welcome />
+		<div class="hero-inner">
+
+			<div class="hero-content">
+				<h1>Less waste,<br/>Great taste.</h1>
+				<p class="lead">Vi redder perfekt øl fra at gå til spilde - og skaber meningsfulde jobs for mennesker, der fortjener en chance.</p>
+				<Button Shop="Shop" Nu="Nu" />
+			</div>
+		</div>
+
+		<section class="latest">
+			<h2 class="latest-title">Nyeste udvalg</h2>
+			<p class="latest-lead">De nyeste øl vi har på lager - klik for detaljer.</p>
+			<div class="products">
+				<Product id={1} title="Produktnavn" price="Pris" />
+				<Product id={2} title="Produktnavn" price="Pris" />
+				<Product id={3} title="Produktnavn" price="Pris" />
+				<Product id={4} title="Produktnavn" price="Pris" />
+			</div>
+			<div class="latest-cta">
+				<Button Shop="Se flere" Nu="udvalg" />
+			</div>
+		</section>
+
+		<section id="socialt-ansvar" class="mission">
+			<h3>- SOCIALT ANSVAR -</h3>
+			<div class="mission-inner">
+				<div class="mission-left">
+					<img src="billedetafdem.png" alt="Billedet af dem" class="mission-svg" />
+				</div>
+			
+				<aside class="mission-right">
+					<MissionCard title="KOMMUNALT SAMARBEJDE" text="Sammen med kommuner skaber vi rammer for borgere med diagnoser eller udfordringer, der har brug for en tryg arbejdsplads." />
+					<MissionCard title="FGU-Samarbejde" text="Vi samarbejder med Forberedende Grunduddannelse om at give unge et meningsfuldt praktikforløb i et rigtigt arbejdsmiljø." />
+					<MissionCard title="Lager & Logistik" text="Vores medarbejdere pakker, sorterer og klargør alle ordrer med stolthed og omhu — hver kasse er håndteret af rigtige mennesker." />
+					<MissionCard title="En ny start" text="For mange er A Good Case det første skridt mod fast arbejde. Vi tror på, at alle fortjener en chance — og en god øl." />
+				</aside>
+			</div>
+		</section>
+
+
+
+
+
 </Layout>
+
+<style>
+/* Hero */
+.hero-section {
+	min-height: 92vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	color: #8b0f00;
+	background-image: var(--hero-image);
+	background-size: cover;
+	background-position: 60% center;
+	background-repeat: no-repeat;
+}
+
+.hero-inner {
+	display: flex;
+	align-items: center;
+	position: relative;
+	background-image: url('/heroagoodcase.webp');
+	background-size: cover;
+	background-position: center center;
+	background-repeat: no-repeat;
+	min-height: 100vh;
+	padding: 6rem 10rem 4rem 2rem;
+}
+
+.hero-inner::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.hero-content {
+	max-width: 560px;
+	z-index: 1;
+	color: #fff;
+}
+
+.hero-content h1 {
+	color: #A50202;
+	font-size: 5rem;
+	line-height: 0.95;
+	margin: 0 0 1rem 0;
+	font-weight: 800;
+}
+
+.hero-content .lead {
+	color: rgba(0, 0, 0, 0.95);
+	font-size: 1.1rem;
+	margin-bottom: 1.25rem;
+	max-width: 520px;
+}
+
+/* Latest products section */
+.latest {
+	background: #f7d434;
+	padding: 3.5rem 2rem 2rem 2rem;
+	text-align: center;
+}
+
+.latest-title {
+	color: #A50202;
+	font-size: 3rem;
+	margin: 0 0 0.5rem 0;
+}
+
+.latest-lead {
+	max-width: 720px;
+	margin: 0 auto 1.5rem auto;
+}
+
+.products {
+	display: flex;
+	justify-content: center;
+	gap: 2rem;
+	flex-wrap: wrap;
+	margin-top: 1.5rem;
+}
+.latest-cta { margin-top: 2rem; }
+
+/* cards */
+.mission {
+	background: #f7d434;
+	padding: 4rem 2rem 6rem 2rem;
+	text-align: center;
+	scroll-margin-top: 80px;
+}
+
+.mission .cards {
+	display: flex;
+	justify-content: center;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+	margin-top: 2rem;
+}
+
+/* Two-column mission layout matching the screenshot */
+.mission-inner {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 2.5rem;
+	align-items: start;
+	max-width: 1100px;
+	margin: 2rem auto 0 auto;
+	justify-items: center;
+}
+
+.mission-left { 
+	text-align: center; 
+	width:100%; 
+}
+.mission-svg { 
+	width: 70%; 
+	max-width: 720px; 
+	height: auto; 
+	display: block; 
+	margin: 0 auto 1.5rem auto; 
+}
+
+.mission-right { 
+	display: grid; 
+	grid-template-columns: repeat(2, 1fr); 
+	gap: 1.25rem; 
+	width:100%; 
+	max-width:920px; 
+}
+.mission-card { background: #8b0f00; 
+	color: #fff; padding: 1.5rem; 
+	border-radius: 8px; 
+	box-shadow: 0 6px 0 rgba(0,0,0,0.08); 
+	min-height: 120px; 
+}
+.mission-card { 
+	background: #8b0f00; 
+	color: #fff; 
+	padding: 1.25rem; 
+	border-radius: 8px; 
+	box-shadow: 0 6px 0 rgba(0,0,0,0.08); 
+}
+.mission-card h4 { 
+	margin: 0 0 0.5rem 0; 
+	font-size: 1.05rem; 
+	text-transform: uppercase; 
+}
+.mission-card p { 
+	margin: 0; 
+	font-size: 0.95rem; 
+	line-height: 1.4; 
+}
+
+@media (max-width:1000px) {
+	.mission-inner { grid-template-columns: 1fr; }
+	.mission-right { grid-template-columns: 1fr; order: 2; }
+	.mission-team { margin-top: 1.5rem; }
+	.mission-left { order: 1; }
+
+	/* Make SVG responsive on smaller screens */
+	.mission-svg { width: 100%; max-width: none; }
+}
+
+/* Small tweaks for visuals */
+
+/* Responsive */
+@media (max-width:800px) {
+	.hero-content h1 { font-size:3rem; }
+	.hero-inner { padding:3rem 1.25rem; }
+	.products { gap: 1rem; }
+	/* .product width now scoped in Product.astro component */
+	.latest-title { font-size: 2.25rem; }
+}
+</style>

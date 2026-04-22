@@ -1,0 +1,62 @@
+---
+export interface Props {
+  id?: number | string;
+  title?: string;
+  price?: string;
+  imageSrc?: string;
+}
+
+export let id: Props['id'] = undefined;
+export let title: Props['title'] = 'Produktnavn';
+export let price: Props['price'] = 'Pris';
+export let imageSrc: Props['imageSrc'] = undefined;
+---
+
+<article class="product" data-id={id}>
+  <div class="product-visual" aria-hidden="true">
+    {imageSrc ? <img src={imageSrc} alt={title} /> : null}
+  </div>
+  <h4 class="product-title">{title}</h4>
+  <p class="product-price">{price}</p>
+</article>
+
+<style>
+.product {
+  width: 220px;
+  background: transparent;
+  text-align: center;
+}
+
+.product-visual {
+  width: 160px;
+  height: 200px;
+  margin: 0 auto 0.75rem auto;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-visual img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+.product-title { margin: 0.25rem 0 0.25rem 0; color: #8b0f00; font-weight:700; }
+.product-price { margin: 0; color: #333; font-size: 0.95rem; }
+
+.product-visual::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.03));
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+@media (max-width:800px) {
+  .product { width: 48%; max-width: 260px; }
+}
+</style>
+
